@@ -31,7 +31,6 @@ cmp.setup({
   },
   sources = {
     { name = "luasnip" },
-    -- { name = "avante" },
     { name = "nvim_lsp" },
     { name = "path" },
     { name = "buffer" },
@@ -118,7 +117,6 @@ cmp.setup({
     }),
   },
   experimental = {
-    -- Disabled: Copilot inline completion renders its own ghost text
     ghost_text = false,
   },
 })
