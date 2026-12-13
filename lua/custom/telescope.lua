@@ -76,7 +76,7 @@ require("telescope").setup({
 pcall(require("telescope").load_extension, "fzf")
 pcall(require("telescope").load_extension, "ui-select")
 
-vim.keymap.set("n", "<C-a>", function()
+local function find_all_files()
   builtin.find_files({
     prompt_title = "Find all files",
     hidden = true,
@@ -87,7 +87,10 @@ vim.keymap.set("n", "<C-a>", function()
       prompt_position = "top",
     },
   })
-end)
+end
+
+vim.keymap.set("n", "<C-a>", find_all_files)
+vim.keymap.set("n", "<C-S-p>", find_all_files)
 vim.keymap.set("n", "<C-p>", function()
   builtin.find_files({
     prompt_title = "Find files (untracked + submodules)",

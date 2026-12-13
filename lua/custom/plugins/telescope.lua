@@ -1,7 +1,7 @@
 return {
   "nvim-telescope/telescope.nvim",
   cmd = "Telescope",
-  keys = { "<C-a>", "<C-p>", "<space>gs", "<space>gg", "<space>G", "<space>H" },
+  keys = { "<C-a>", "<C-S-p>", "<C-p>","<space>gs", "<space>gg", "<space>G", "<space>H" },
   dependencies = {
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     "nvim-telescope/telescope-ui-select.nvim",
