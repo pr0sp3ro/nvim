@@ -41,5 +41,15 @@ return {
         col = 1,
       },
     })
+
+    local gitsigns = require("gitsigns")
+
+    vim.keymap.set("n", "]h", function()
+      gitsigns.nav_hunk("next")
+    end, { desc = "Next git hunk" })
+    vim.keymap.set("n", "[h", function()
+      gitsigns.nav_hunk("prev")
+    end, { desc = "Previous git hunk" })
+    vim.keymap.set("n", "<space>i", gitsigns.preview_hunk_inline, { desc = "Preview git hunk" })
   end,
 }
