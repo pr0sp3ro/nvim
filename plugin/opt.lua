@@ -24,7 +24,10 @@ opt.expandtab = true -- convert tabs to spaces
 opt.termguicolors = true
 opt.number = true
 opt.relativenumber = true
-opt.wrap = false
+opt.wrap = true
+opt.linebreak = true -- wrap at word boundaries
+opt.breakindent = true
+opt.diffopt:append("followwrap") -- diff mode would otherwise force nowrap
 opt.scrolloff = 8
 opt.sidescrolloff = 8
 opt.signcolumn = "yes" -- always show the sign column, otherwise it would shift the text each time

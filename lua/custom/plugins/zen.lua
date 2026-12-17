@@ -27,8 +27,6 @@ return {
 
     vim.keymap.set("n", "<leader>z", function()
       zenmode.toggle()
-
-      vim.wo.wrap = false
     end)
   end,
 }

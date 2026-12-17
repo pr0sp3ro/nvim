@@ -108,4 +108,48 @@ vim.keymap.set("n", "<space>G", function()
   builtin.grep_string({ search = vim.fn.input("Grep > ") })
 end)
 vim.keymap.set("n", "<space>H", builtin.help_tags)
+
+local function run_git(args, on_success)
+  vim.system(args, { text = true }, vim.schedule_wrap(function(result)
+    if result.code ~= 0 then
+      vim.notify(vim.trim(result.stderr), vim.log.levels.ERROR)
+
+      return
+    end
+
+    on_success()
+  end))
+end
+
+local function switch_and_pull(prompt_bufnr)
+  local selection = require("telescope.actions.state").get_selected_entry()
+
+  if selection == nil then
+    return
+  end
+
+  actions.close(prompt_bufnr)
+
+  -- for "origin/foo" git switch creates a local "foo" tracking the remote branch
+  local branch = selection.value:gsub("^origin/", "")
+
+  run_git({ "git", "switch", branch }, function()
+    vim.notify("Switched to " .. branch .. ", pulling...")
+
+    run_git({ "git", "pull", "--ff-only" }, function()
+      vim.notify("Pulled " .. branch)
+      vim.cmd("checktime")
+    end)
+  end)
+end
+
+vim.keymap.set("n", "<space>gb", function()
+  builtin.git_branches({
+    attach_mappings = function()
+      actions.select_default:replace(switch_and_pull)
+
+      return true
+    end,
+  })
+end, { desc = "Switch git branch and pull" })
 -- vim.keymap.set("n", "<space>/", builtin.current_buffer_fuzzy_find)
