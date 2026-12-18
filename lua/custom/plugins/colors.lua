@@ -87,6 +87,8 @@ return {
             "Function",
             "@function",
             "@function.call",
+            -- gruvbuddy defines this Lua-only group, which would win over @function.call
+            "@function.call.lua",
             "@function.builtin",
             "@function.method",
             "@function.method.call",
