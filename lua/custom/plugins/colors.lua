@@ -48,20 +48,21 @@ return {
     config = function()
       vim.cmd.colorscheme("gruvbuddy")
       local palette = {
-        text = "#d8d8d8",
-        keyword = "#aca1cf",
-        func = "#ffc799",
-        type = "#aca1cf",
-        string = "#90b99f",
-        constant = "#e6b99d",
-        property = "#d8d8d8",
-        comment = "#7e7e7e",
-        punctuation = "#a0a0a0",
-        muted = "#a0a0a0",
+        text = "#dde1ea",
+        keyword = "#82aaff",
+        func = "#bd93f9",
+        type = "#8be9fd",
+        string = "#7ee787",
+        constant = "#e29eca",
+        property = "#b8c4dc",
+        comment = "#6272a4",
+        punctuation = "#9097ad",
+        muted = "#9097ad",
         float = "#181818",
-        selection = "#34302d",
-        border = "#303030",
-        error = "#f5a191",
+        selection = "#343746",
+        border = "#44475a",
+        error = "#ff5555",
+        warning = "#f1fa8c",
       }
       local syntax = {
         {
@@ -179,7 +180,7 @@ return {
         MoreMsg = { fg = palette.string },
         Question = { fg = palette.func },
         ErrorMsg = { fg = palette.error },
-        WarningMsg = { fg = palette.constant },
+        WarningMsg = { fg = palette.warning },
         Error = { fg = palette.error },
         Todo = { fg = palette.func, bold = true },
         NonText = { fg = palette.border },
@@ -187,7 +188,7 @@ return {
         Folded = { fg = palette.muted, bg = palette.float },
         FoldColumn = { fg = palette.comment, bg = "none" },
         GitSignsAdd = { fg = palette.string },
-        GitSignsChange = { fg = palette.constant },
+        GitSignsChange = { fg = palette.warning },
         GitSignsDelete = { fg = palette.error },
         SnippetTabstop = { bg = "none" },
       }
@@ -197,7 +198,7 @@ return {
 
       local diagnostics = {
         Error = palette.error,
-        Warn = palette.constant,
+        Warn = palette.warning,
         Info = palette.type,
         Hint = palette.muted,
         Ok = palette.string,
